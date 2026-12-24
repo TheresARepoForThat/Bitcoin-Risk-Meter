@@ -39,12 +39,13 @@ def _http() -> requests.Session:
     return _session
 
 
-def _get(url: str, params: dict | None = None, retries: int = 4, backoff: float = 2.0) -> requests.Response:
+def _get(url: str, params: dict | None = None, retries: int = 4, backoff: float = 2.0,
+         timeout: float = TIMEOUT) -> requests.Response:
     """GET with polite retry on transient failures (network errors, 429, 5xx)."""
     last: Exception | None = None
     for attempt in range(retries):
         try:
-            r = _http().get(url, params=params, timeout=TIMEOUT)
+            r = _http().get(url, params=params, timeout=timeout)
             if r.status_code == 200:
                 return r
             if r.status_code in (429, 500, 502, 503, 504):
@@ -115,31 +116,17 @@ def fetch_coinmetrics_reference_rate(asset: str = "btc") -> pd.DataFrame:
 # Blockchain.com charts
 # ----------------------------------------------------------------------------
 BC_BASE = "https://api.blockchain.info/charts"
+# Only the charts an indicator reads. The site often answers 502/503 when it is busy, and every
+# extra chart is one more request that can stall the refresh for minutes.
 BC_CHARTS = [
     "estimated-transaction-volume-usd",  # USD value moved on-chain (change-adjusted estimate)
     "estimated-transaction-volume",      # same, in BTC
-    "output-volume",                     # raw BTC output volume
-    "n-unique-addresses",
-    "n-transactions",
-    "n-transactions-excluding-popular",
-    "miners-revenue",                    # USD, block reward + fees
-    "transaction-fees-usd",
-    "transaction-fees",
-    "hash-rate",
-    "difficulty",
-    "market-price",
-    "trade-volume",
-    "utxo-count",
-    "total-bitcoins",
-    "cost-per-transaction",
-    "mempool-size",
-    "avg-block-size",
 ]
 
 
 def fetch_blockchain_chart(name: str) -> pd.Series:
     params = {"timespan": "all", "sampled": "false", "metadata": "false", "cors": "true", "format": "json"}
-    payload = _get(f"{BC_BASE}/{name}", params=params).json()
+    payload = _get(f"{BC_BASE}/{name}", params=params, retries=3, timeout=30).json()
     vals = payload.get("values", [])
     s = pd.Series(
         [v["y"] for v in vals],

@@ -96,7 +96,7 @@ The three files at the top level (`index.html`, `script.js` and `style.css`) wer
 | Source | What it provides |
 | --- | --- |
 | [Coin Metrics community data](https://community-api.coinmetrics.io/v4) | Daily price since July 2010, market value, MVRV, supply, mining and network activity |
-| [Blockchain.com charts](https://api.blockchain.info/charts) | Extra mining and transaction series |
+| [Blockchain.com charts](https://api.blockchain.info/charts) | On-chain transaction volume |
 | [Coinbase Exchange](https://api.exchange.coinbase.com) | Daily candles, kept as a second opinion on price. No indicator uses them. |
 | [alternative.me](https://api.alternative.me/fng/) | The Fear & Greed index, from February 2018 |
 | [DefiLlama](https://stablecoins.llama.fi/stablecoincharts/all) | Stablecoin supply |
