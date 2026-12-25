@@ -35,13 +35,13 @@ DASH = ROOT / "dashboard"
 DATA = ROOT / "out" / "dashboard"
 OUT = ROOT / "_site"
 
-REPO_URL = "https://github.com/TheresARepoForThat/repo2"
-SITE_URL = "https://theresarepoforthat.github.io/repo2/"
+REPO_URL = "https://github.com/TheresARepoForThat/Bitcoin-Risk-Meter"
+SITE_URL = "https://theresarepoforthat.github.io/Bitcoin-Risk-Meter/"
 FILES = ["history", "today", "indicators", "turns", "zones", "blind", "early", "grades", "baselines", "strategy"]
 
 # Lines of the dashboard page that only make sense inside Claude, and what the website shows instead.
 PAGE_SWAPS = [
-    ('href="https://github.com/TheresARepoForThat/repo2/blob/main/WRITEUP.md"', 'href="how-it-works.html"'),
+    ('href="https://github.com/TheresARepoForThat/Bitcoin-Risk-Meter/blob/main/WRITEUP.md"', 'href="how-it-works.html"'),
     ("Open Sources on this page to see the rows and the code behind any number.",
      'Every number on this page comes from ten data files published with it, such as '
      '<a href="data/today.json">today.json</a> and <a href="data/history.json">history.json</a>.'),
