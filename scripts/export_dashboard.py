@@ -249,10 +249,10 @@ def main() -> None:
           "they move when every design choice is nudged.")
 
     bl = pd.read_csv(BACKTEST / "baselines.csv").rename(columns={"Unnamed: 0": "name"})
-    bl["id"] = ["metric" if n == "Bitcoin Risk Metric" else "cbbi" if n.startswith("CBBI") else "clock" if n.startswith("Halving")
+    bl["id"] = ["metric" if n == "Bitcoin Risk Meter" else "cbbi" if n.startswith("CBBI") else "clock" if n.startswith("Halving")
                 else "average" if n.startswith("Plain") else next(k for k in meta.index if n == f"{meta.loc[k, 'label']} alone")
                 for n in bl["name"]]
-    bl["kind"] = ["This metric" if n == "Bitcoin Risk Metric" else "Public index" if n.startswith("CBBI")
+    bl["kind"] = ["This metric" if n == "Bitcoin Risk Meter" else "Public index" if n.startswith("CBBI")
                   else "Calendar" if n.startswith("Halving") else "Average" if n.startswith("Plain")
                   else "Single indicator" for n in bl["name"]]
     write("baselines", rows_of(bl), "scripts/run_backtest.py: the same grades for single well-known indicators (each on the "

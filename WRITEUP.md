@@ -1,4 +1,4 @@
-# Bitcoin Risk Metric: how it works and how it did
+# Bitcoin Risk Meter: how it works and how it did
 
 *This is a snapshot. Every figure comes from the backtest run on 25 November 2026, on data through 24 November 2026. The [live dashboard](https://theresarepoforthat.github.io/Bitcoin-Risk-Meter/) always shows today's numbers, and `python3 -I scripts/refresh.py` rebuilds all of this on today's data.*
 
@@ -188,7 +188,7 @@ CBBI, the best-known public index of this kind, grades slightly better than this
 
 | Gauge | Match with the hindsight value | Average at cycle tops | Average at cycle bottoms | On 24 Nov 2026 |
 | --- | --- | --- | --- | --- |
-| **Bitcoin Risk Metric** | 0.92 | 0.89 | 0.06 | 0.15 |
+| **Bitcoin Risk Meter** | 0.92 | 0.89 | 0.06 | 0.15 |
 | [CBBI](https://colintalkscrypto.com/cbbi/), a public index | 0.96 | 0.92 | 0.04 | 0.31 |
 | Price / 4-year average alone | 0.97 | 0.78 | 0.05 | 0.10 |
 | Power-law trend deviation alone | 0.95 | 0.78 | 0.08 | 0.03 |

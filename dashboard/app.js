@@ -1,4 +1,4 @@
-/* Bitcoin Risk Metric dashboard.
+/* Bitcoin Risk Meter dashboard.
    The words live in index.html; this file only draws what the data decides. */
 
 // Zone edges are part of the metric's design (ZONES in src/btcrisk/model.py), not data.

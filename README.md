@@ -1,4 +1,4 @@
-# Bitcoin Risk Metric
+# Bitcoin Risk Meter
 
 One number per day, from 0 to 1, that says where bitcoin sits in its market cycle.
 
