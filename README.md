@@ -7,7 +7,7 @@ One number per day, from 0 to 1, that says where bitcoin sits in its market cycl
 
 Think of it as a thermometer for the market. It tells you how hot or cold things are against bitcoin's own history. It does not tell you what tomorrow brings, and none of this is financial advice.
 
-**See today's reading on the [live dashboard](https://theresarepoforthat.github.io/repo2/).** It rebuilds itself every day.
+**See today's reading on the [live dashboard](https://theresarepoforthat.github.io/Bitcoin-Risk-Meter/).** It rebuilds itself every day.
 
 **Snapshot, data through 24 November 2026:** the reading is **0.15**, in the Very low zone, with bitcoin at $59,791.
 
@@ -104,7 +104,7 @@ The three files at the top level (`index.html`, `script.js` and `style.css`) wer
 
 ## The website and the daily refresh
 
-The [live dashboard](https://theresarepoforthat.github.io/repo2/) shows today's reading, bitcoin's price history coloured by risk, and what every indicator says. The [write-up](https://theresarepoforthat.github.io/repo2/how-it-works.html) sits beside it.
+The [live dashboard](https://theresarepoforthat.github.io/Bitcoin-Risk-Meter/) shows today's reading, bitcoin's price history coloured by risk, and what every indicator says. The [write-up](https://theresarepoforthat.github.io/Bitcoin-Risk-Meter/how-it-works.html) sits beside it.
 
 The site rebuilds itself every day at about 05:17 UTC, with a second try twelve hours later. A GitHub Actions job ([`.github/workflows/website.yml`](.github/workflows/website.yml)) takes a fresh copy of this repository, runs `python3 -I scripts/refresh.py` and then `python3 -I scripts/build_site.py`, and publishes the result to the `gh-pages` branch, which GitHub Pages serves. If any step fails, nothing is published and the site keeps the previous day's numbers.
 
