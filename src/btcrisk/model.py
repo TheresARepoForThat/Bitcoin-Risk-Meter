@@ -1,4 +1,4 @@
-"""The Bitcoin Risk Metric.
+"""The Bitcoin Risk Meter.
 
 One number per day between 0 and 1.  0 = Bitcoin looks the way it has looked at
 cycle lows, 1 = the way it has looked at cycle highs.

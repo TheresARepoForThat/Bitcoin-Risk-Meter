@@ -209,7 +209,7 @@ def main() -> None:
                                    for k in ("tracking", "top_reading_mean", "bottom_reading_mean", "top_timing", "bottom_timing", "latest")}
 
     # ---- 5. baselines -----------------------------------------------------------
-    rows = {"Bitcoin Risk Metric": scorecard(risk, price)}
+    rows = {"Bitcoin Risk Meter": scorecard(risk, price)}
     for name in ("mvrv", "mayer", "ma4y", "powerlaw", "puell", "rsi_14m", "fng"):
         rows[f"{meta.loc[name, 'label']} alone"] = scorecard(res.score[name], price)
     pool = [c for c in res.position.columns if c not in EXCLUDED]

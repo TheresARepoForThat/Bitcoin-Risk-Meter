@@ -160,7 +160,7 @@ def main() -> int:
     pages = {
         "index.html": render(template, {
             **blank,
-            "title": "Bitcoin Risk Metric",
+            "title": "Bitcoin Risk Meter",
             "description": html.escape(
                 f"Today's reading is {risk:.2f}, in the {zone} zone, on data through {day_text}. One number from 0 to 1 "
                 "for where bitcoin sits in its market cycle, rebuilt every day from free public data."),
@@ -177,8 +177,8 @@ def main() -> int:
     head, rest = (body[:cut], body[cut:]) if cut > 0 else ("", body)
     pages["how-it-works.html"] = render(template, {
         **blank,
-        "title": "How it works: Bitcoin Risk Metric",
-        "description": html.escape("How the Bitcoin Risk Metric is built, how it was tested over bitcoin's whole "
+        "title": "How it works: Bitcoin Risk Meter",
+        "description": html.escape("How the Bitcoin Risk Meter is built, how it was tested over bitcoin's whole "
                                    "history, and where it falls short."),
         "url": SITE_URL + "how-it-works.html",
         "content": ('<article class="doc doc-layout">\n'
@@ -191,7 +191,7 @@ def main() -> int:
     pages["404.html"] = render(template, {
         **blank,
         "base": f'<base href="{SITE_URL}">',
-        "title": "Page not found: Bitcoin Risk Metric",
+        "title": "Page not found: Bitcoin Risk Meter",
         "description": "There is no page at this address.",
         "url": SITE_URL,
         "content": ('<div class="site-404"><h1>Page not found</h1><p>There is nothing at this address. This site has two '
