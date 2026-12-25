@@ -39,6 +39,9 @@ def main() -> int:
             print(tail)
             print(f"FAILED at {step}. Nothing in out/dashboard/ should be uploaded.")
             return 1
+        for line in proc.stdout.splitlines():               # sources that failed without stopping the run
+            if line.startswith("  !"):
+                print(line)
 
     dest = ROOT / "out" / "dashboard"
     problems = []

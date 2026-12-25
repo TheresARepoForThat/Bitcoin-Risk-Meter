@@ -58,14 +58,13 @@ def build_dataset(end: str | pd.Timestamp | None = None) -> pd.DataFrame:
     out["ex_supply_btc"] = df["SplyExNtv"]
     out["spot_volume_usd"] = df["volume_reported_spot_usd_1d"]
 
+    # Blockchain.com goes down now and then. A chart it did not deliver becomes an empty column, so
+    # the indicators built on it go blank and the rest of the table is unaffected.
     bc = _safe_load("blockchain", "charts")
-    if bc is not None:
-        bc = bc.reindex(idx)
-        out["tx_volume_usd"] = bc["estimated-transaction-volume-usd"].ffill(limit=MAX_FFILL)
-        out["tx_volume_btc"] = bc["estimated-transaction-volume"].ffill(limit=MAX_FFILL)
-        out["bc_addresses"] = bc["n-unique-addresses"].ffill(limit=MAX_FFILL)
-        out["utxo_count"] = bc["utxo-count"].ffill(limit=MAX_FFILL)
-        out["difficulty"] = bc["difficulty"].ffill(limit=MAX_FFILL)
+    bc = pd.DataFrame(index=idx) if bc is None else bc.reindex(idx)
+    for col, chart in (("tx_volume_usd", "estimated-transaction-volume-usd"),
+                       ("tx_volume_btc", "estimated-transaction-volume")):
+        out[col] = bc[chart].ffill(limit=MAX_FFILL) if chart in bc else np.nan
 
     fg = _safe_load("alternative", "fear_greed")
     if fg is not None:
